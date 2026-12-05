@@ -1,0 +1,44 @@
+id: org.tunaos.dualcut
+name: Dualcut
+summary: Edit videos by timeline or by code
+website: https://github.com/tuna-os/dualcut
+source_url: https://github.com/tuna-os/dualcut
+build:
+  manifest: org.tunaos.dualcut.yml
+  branch: stable
+  mode: extra-data
+  arches: [x86_64, aarch64]
+catalog:
+  category: AudioVideo
+  upstream_approved: true
+  tags:
+    - Video
+    - VideoEditor
+    - GNOME
+update:
+  command: ./resolve-update.sh
+# The update sweep fetches this file from source_url's default branch and opens
+# an issue when its finish-args or modules differ. It does not edit this package.
+upstream:
+  manifest: engine/build-aux/org.tunaos.dualcut.json
+  accept_missing_modules:
+    # Upstream builds the GStreamer Editing Services stack, codecs and
+    # whisper.cpp from source; this package installs the release tarball of
+    # that build.
+    - gst-editing-services
+    - x264
+    - gst-plugins-ugly
+    - x265
+    - svt-av1
+    - gst-plugins-bad-codecs
+    - gst-libav
+    - whisper-cpp
+    - whisper-model
+policy:
+  proprietary: false
+  dangerous_permissions:
+    - permission: --filesystem=home
+      reason: >-
+        Opens media and saves projects and renders anywhere in your home
+        folder, and installs its agent skill there, as upstream's own Flatpak
+        does. It can read and change every file in your home folder.

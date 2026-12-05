@@ -1,0 +1,66 @@
+id: org.tunaos.dualcut
+# The vendor's prebuilt /app tree, as Dualcut's own Flatpak CI exports it
+# (tuna-os/dualcut, publish-flatpak.yml): the editor plus the GStreamer
+# Editing Services stack, codecs and whisper.cpp it builds with.
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: dualcut
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # Preview playback.
+  - --socket=pulseaudio
+  - --device=dri
+  # FLATPARK_DROP: The wrapper sets it to where apply_extra unpacks the tree.
+  # - --env=GST_PLUGIN_PATH=/app/lib/gstreamer-1.0
+  # Media and project files anywhere in the home folder, and the agent-skill
+  # install directory the app writes there; as upstream's manifest.
+  - --filesystem=home
+  # As upstream's manifest: remote media and the agent features.
+  - --share=network
+modules:
+  - name: dualcut
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 dualcut-wrapper /app/bin/dualcut
+      - install -Dm644 org.tunaos.dualcut.desktop /app/share/applications/org.tunaos.dualcut.desktop
+      - install -Dm644 org.tunaos.dualcut.metainfo.xml /app/share/metainfo/org.tunaos.dualcut.metainfo.xml
+      - install -Dm644 org.tunaos.dualcut.svg /app/share/icons/hicolor/scalable/apps/org.tunaos.dualcut.svg
+      # The build looks for its bundled skills, captions model and
+      # whisper-cli at compiled-in /app paths; relative links point them into
+      # the tree.
+      - ln -s ../extra/dualcut/share/dualcut /app/share/dualcut
+      - ln -s ../extra/dualcut/bin/whisper-cli /app/bin/whisper-cli
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: dualcut.tar.gz
+        only-arches:
+          - x86_64
+        url: PENDING-RELEASE-x86_64
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      - type: extra-data
+        filename: dualcut.tar.gz
+        only-arches:
+          - aarch64
+        url: PENDING-RELEASE-aarch64/dualcut-aarch64.tar.gz
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: dualcut-wrapper
+      - type: file
+        path: org.tunaos.dualcut.desktop
+      - type: file
+        path: org.tunaos.dualcut.metainfo.xml
+      - type: file
+        path: org.tunaos.dualcut.svg

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.tunaos.dualcut</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Dualcut</name>
+  <summary>Edit videos by timeline or by code</summary>
+  <description>
+    <p>
+      Dualcut is a video editor with dual usage: edit manually on a
+      scene-based timeline, or programmatically through a live JSON project
+      document that scripts and AI agents can edit while the app is open —
+      both surfaces stay in sync.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Scene-based editing with overlay tracks that cross scene cuts</li>
+      <li>Reusable parameterised compositions (lower thirds, title cards)</li>
+      <li>Text, video, audio, and image clips with tweened animations</li>
+      <li>GPU-accelerated preview and GStreamer-powered MP4 export</li>
+      <li>Agent-editable project files with live reload</li>
+    </ul>
+  </description>
+  <developer id="io.github.kikaraage">
+    <name>KiKaraage</name>
+  </developer>
+  <launchable type="desktop-id">org.tunaos.dualcut.desktop</launchable>
+  <url type="homepage">https://github.com/tuna-os/dualcut</url>
+  <url type="bugtracker">https://github.com/tuna-os/dualcut/issues</url>
+  <url type="vcs-browser">https://github.com/tuna-os/dualcut</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ea2ff</color>
+    <color type="primary" scheme_preference="dark">#2a3350</color>
+  </branding>
+  <!--
+    Regenerated from the real app by .github/workflows/screenshots.yml, which
+    runs scripts/walkthrough.sh on every push to main, so these track the UI.
+
+    Only the two captures verified clean are listed. Several of the other
+    hand-made images in docs/guide/ carry a "clip ... isn't decodable on this
+    GStreamer install" error toast across the bottom, because they were taken
+    without the codec plugins installed. Once CI has regenerated them with the
+    full plugin set, the rest can be added here.
+  -->
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/tuna-os/dualcut/main/docs/guide/editor-overview.png</image>
+      <caption>Arranging clips on the timeline</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/tuna-os/dualcut/main/docs/guide/code-view.png</image>
+      <caption>Editing the same project as JSON</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.27.2" date="2026-11-17">
+      <description>
+        <p>Security fixes: the local agent API refuses requests from web pages (#266); media paths in a project file can no longer add pipeline elements (#280).</p>
+      </description>
+    </release>
+    <release version="0.26.0" date="2026-07-19">
+      <description>
+        <p>Timeline layout overhaul: ruler/lane x-axis alignment, flexible scene duration, lock/hide/mute per lane, symbolic icons, video-above-main-layer, and genuinely blank new projects.</p>
+      </description>
+    </release>
+    <release version="0.25.0" date="2026-07-19">
+      <description>
+        <p>Fix filenames-with-spaces crash in proxy generation and MP4/H.264/H.265/AV1 export failures (AAC encoder was excluded from autoplugging).</p>
+      </description>
+    </release>
+    <release version="0.24.0" date="2026-07-19">
+      <description>
+        <p>Auto-captions works out of the box: bundled CPU-only whisper.cpp + a tiny English model in the flatpak, no external install needed.</p>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-07-19">
+      <description>
+        <p>Denoise effect (WebRTC noise suppression); speed control (constant rate) shipped and verified; keyframed ramps parked with a root-caused design writeup (#40).</p>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-07-19">
+      <description>
+        <p>Speed control (rate), proxy media for smooth preview, export queue, Generate Captions menu action, project-open crash fix, thumbnail retry-storm fix, and a robust per-push CI gate (lint + unit + render-smoke + app-start).</p>
+      </description>
+    </release>
+    <release version="0.21.1" date="2026-07-19">
+      <description>
+        <p>Agent parity: POST /op endpoint (split/ripple/detach/move), docs sync; guide-job checkout fix.</p>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-07-19">
+      <description>
+        <p>Wave 3: green-screen chroma key, crop, 3-band EQ, compressor.</p>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-07-19">
+      <description>
+        <p>Wave 2: text align/outline/shadow, live export progress bar.</p>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-07-19">
+      <description>
+        <p>Editing wave 1: split at playhead (S), ripple delete (Delete), track mute/hide toggles, preview quality setting.</p>
+      </description>
+    </release>
+    <release version="0.18.1" date="2026-07-19">
+      <description>
+        <p>Preview quality setting: preview renders at Half resolution by default (Full/Half/Quarter in Preferences); exports unaffected.</p>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-07-19">
+      <description>
+        <p>QA round 4: export dialog rework, header polish, Script behind Preferences, InlineViewSwitcher + ShortcutsDialog, MP4-export and Vello crash fixes, PARITY.md.</p>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-07-19">
+      <description>
+        <p>Full codec stack: H.265, VP9+Opus, AV1, ProRes, FFV1 lossless, and audio-only exports (M4A/Opus/FLAC/MP3/WAV); all encoders bundled.</p>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-07-19">
+      <description>
+        <p>Export codec expansion: H.265, VP9+Opus, AV1 (SVT-AV1), and ProRes master profiles; encoders bundled in the flatpak.</p>
+      </description>
+    </release>
+    <release version="0.15.1" date="2026-07-19">
+      <description>
+        <p>MP4 export in the flatpak: bundled x264 encoder (WebM-only workaround no longer needed).</p>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-07-19">
+      <description>
+        <p>Inspector restructure: Clips tab, parameters-only right pane, Transitions/Keyframes sections, wrapped presets.</p>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-07-19">
+      <description>
+        <p>Timeline ruler with live playhead + zoom slider, click-to-select clips, library thumbnail refresh, H.264/AAC decoding in the flatpak.</p>
+      </description>
+    </release>
+    <release version="0.13.1" date="2026-07-19">
+      <description>
+        <p>Window title capitalization; web prototype removed from the tree.</p>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-07-19">
+      <description>
+        <p>Accessibility labels on all icon buttons, undo toasts on deletes, Ctrl+Y redo, End seek, Keyboard Shortcuts dialog.</p>
+      </description>
+    </release>
+    <release version="0.12.0" date="2026-07-19">
+      <description>
+        <p>QA round 2: Script tab beside Code with clear framing, drag-and-drop import, resizable timeline pane, per-panel toggle buttons.</p>
+      </description>
+    </release>
+    <release version="0.11.0" date="2026-07-19">
+      <description>
+        <p>Automated user guide: DUALCUT_WALKTHROUGH screenshot tour regenerated by CI on every release; docs/USER_GUIDE.md.</p>
+      </description>
+    </release>
+    <release version="0.10.0" date="2026-07-19">
+      <description>
+        <p>QA round 1: New Project startup flow, Open/Import with recents, Library tab with thumbnail grid, hamburger menu + About, Install Agent Skills.</p>
+      </description>
+    </release>
+    <release version="0.9.0" date="2026-07-19">
+      <description>
+        <p>GUI parity: effects editor, scene transition picker, audio fade presets; template preview thumbnails; verified native audio crossfades.</p>
+      </description>
+    </release>
+    <release version="0.8.0" date="2026-07-19">
+      <description>
+        <p>Volume animation (audio fades/ducking), wipe/iris/clock transitions, blur + color effects, nested defs, Templates tab, live vellosrc properties.</p>
+      </description>
+    </release>
+    <release version="0.7.1" date="2026-07-19">
+      <description>
+        <p>Polish: per-frame Vello renderer caching (~130fps live-vector renders), keyboard shortcuts (Space/arrows/Home), clip-type colors, zero warnings, CONTEXT.md + ADRs + remote-build tooling.</p>
+      </description>
+    </release>
+    <release version="0.7.0" date="2026-07-19">
+      <description>
+        <p>Keyframe animations, credits/badge/callout presets, Builder-style layout: bottom timeline pane, Media + Code tabs.</p>
+      </description>
+    </release>
+    <release version="0.6.0" date="2026-07-18">
+      <description>
+        <p>Live vector sources (vellosrc, vello:// URIs), animatable width/height, cross-track clip drag.</p>
+      </description>
+    </release>
+    <release version="0.5.0" date="2026-07-18">
+      <description>
+        <p>Preview transform handles (click-select, drag-move), full lane timeline: scene-layer lanes, drag with snapping, edge trim.</p>
+      </description>
+    </release>
+    <release version="0.4.0" date="2026-07-18">
+      <description>
+        <p>Timeline drag with snapping, scene reorder, waveforms, animation editor, export dialog, save-as-template, native-first README.</p>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-07-18">
+      <description>
+        <p>In-app agent API and script panel, agent skill, thumbnails, multi-select, scripting in the Flatpak.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-07-18">
+      <description>
+        <p>
+          First release: GES-based engine with scene/overlay/template
+          document model, agent HTTP API, libadwaita preview app with live
+          reload, and headless rendering.
+        </p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs Dualcut's own build from the tree apply_extra unpacked. The build was
+# linked and configured for /app; here it lives in /app/extra/dualcut, so its
+# GStreamer Editing Services stack, codecs and plugins are put on the search
+# paths. Its compiled-in /app/share/dualcut and /app/bin/whisper-cli are
+# symlinks into the tree (manifest).
+x=/app/extra/dualcut
+export LD_LIBRARY_PATH="$x/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GST_PLUGIN_PATH="$x/lib/gstreamer-1.0${GST_PLUGIN_PATH:+:$GST_PLUGIN_PATH}"
+export XDG_DATA_DIRS="$x/share:${XDG_DATA_DIRS:-/app/share:/usr/share}"
+exec "$x/bin/dualcut" "$@"
