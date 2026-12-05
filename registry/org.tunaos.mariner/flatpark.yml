@@ -1,0 +1,53 @@
+id: org.tunaos.mariner
+name: Mariner
+summary: Browse and manage your files
+website: https://github.com/tuna-os/mariner
+source_url: https://github.com/tuna-os/mariner
+build:
+  manifest: org.tunaos.mariner.yml
+  branch: stable
+  mode: extra-data
+  arches: [x86_64, aarch64]
+catalog:
+  category: System
+  upstream_approved: true
+  tags:
+    - FileManager
+    - Files
+    - GNOME
+update:
+  command: ./resolve-update.sh
+# The update sweep fetches this file from source_url's default branch and opens
+# an issue when its finish-args or modules differ. It does not edit this package.
+upstream:
+  manifest: org.tunaos.mariner.json
+  accept_missing_modules:
+    # Upstream builds Node.js and its tools from source; this package installs
+    # the release tarball of that build.
+    - nodejs
+    - node-headers
+    - ripgrep
+    - 7z
+    - unrar
+policy:
+  proprietary: false
+  dangerous_permissions:
+    - permission: --filesystem=host
+      reason: >-
+        A file manager: it browses, opens, copies and deletes files anywhere on
+        the computer, including mounted drives, as upstream's own Flatpak does.
+        It can read and change every file you can.
+    - permission: --filesystem=home
+      reason: >-
+        Your home folder, which --filesystem=host already covers; kept as
+        upstream's manifest has it.
+    - permission: --talk-name=org.freedesktop.Flatpak
+      reason: >-
+        "Open in Terminal" starts your terminal on the host through
+        flatpak-spawn --host. The permission lets the app run any command on
+        the host.
+packaging:
+  - kind: host-command
+    detail:
+      en: "\"Open in Terminal\" starts your own terminal on the host through flatpak-spawn."
+      zh-Hans: "“在终端中打开”会通过 flatpak-spawn 在宿主系统上启动你自己的终端。"

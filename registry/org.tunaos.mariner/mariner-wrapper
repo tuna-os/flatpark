@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs Mariner's own build from the tree apply_extra unpacked: its bundled
+# Node.js runs the app's TypeScript through node-gtk, as the build's own
+# bin/mariner does at /app. The tree's bin/ (ripgrep, 7z, unrar, the host
+# terminal shim) goes on PATH, and its GIO modules on GIO_EXTRA_MODULES.
+x=/app/extra/mariner
+export PATH="$x/bin:$PATH"
+export LD_LIBRARY_PATH="$x/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GIO_EXTRA_MODULES="$x/lib/gio/modules${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
+exec "$x/nodejs/bin/node" \
+    --import "$x/mariner/node_modules/node-gtk/lib/esm/register.mjs" \
+    "$x/mariner/src/main.ts" "$@"

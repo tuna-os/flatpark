@@ -1,0 +1,71 @@
+id: org.tunaos.mariner
+# The vendor's prebuilt /app tree, as Mariner's own Flatpak CI exports it
+# (tuna-os/mariner, publish-flatpak.yml): the TypeScript app on node-gtk, with
+# the Node.js runtime, ripgrep, 7-Zip and unrar it builds with.
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: mariner
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # A file manager: it browses, opens, copies and deletes files anywhere,
+  # including mounted drives. Declared under policy.dangerous_permissions.
+  - --filesystem=host
+  - --filesystem=home
+  # "Open in Terminal" starts the host's terminal through flatpak-spawn
+  # --host (the tree's bin/ptyxis). Declared under
+  # policy.dangerous_permissions.
+  - --talk-name=org.freedesktop.Flatpak
+  # GVfs: trash, network locations and mounted devices.
+  - --talk-name=org.gtk.vfs.*
+  - --talk-name=org.gtk.vfs.Daemon
+  - --talk-name=org.gtk.vfs.Notifications
+  # Mounting and ejecting drives from the sidebar.
+  - --system-talk-name=org.freedesktop.UDisks2
+  # FLATPARK_DROP: The wrapper sets it to where apply_extra unpacks the tree.
+  # - --env=GIO_EXTRA_MODULES=/app/lib/gio/modules
+  # The app's own id on the session bus (GApplication single instance). As
+  # upstream's manifest.
+  - --own-name=org.tunaos.mariner
+modules:
+  - name: mariner
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 mariner-wrapper /app/bin/mariner
+      - install -Dm644 org.tunaos.mariner.desktop /app/share/applications/org.tunaos.mariner.desktop
+      - install -Dm644 org.tunaos.mariner.metainfo.xml /app/share/metainfo/org.tunaos.mariner.metainfo.xml
+      - install -Dm644 org.tunaos.mariner.svg /app/share/icons/hicolor/scalable/apps/org.tunaos.mariner.svg
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: mariner.tar.gz
+        only-arches:
+          - x86_64
+        url: PENDING-RELEASE-x86_64
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      - type: extra-data
+        filename: mariner.tar.gz
+        only-arches:
+          - aarch64
+        url: PENDING-RELEASE-aarch64/mariner-aarch64.tar.gz
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: mariner-wrapper
+      - type: file
+        path: org.tunaos.mariner.desktop
+      - type: file
+        path: org.tunaos.mariner.metainfo.xml
+      - type: file
+        path: org.tunaos.mariner.svg
