@@ -1,0 +1,66 @@
+id: org.tunaos.mandelbrot
+# The vendor's prebuilt /app tree, as Mandelbrot's own Flatpak CI exports it
+# (tuna-os/gtk-office-suite, publish-mandelbrot.yml): TunaOS's Matrix client,
+# based on GNOME's Fractal.
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: mandelbrot
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  # Wayland-native GTK 4 / libadwaita app. fallback-x11 (with ipc) only for
+  # X11 sessions.
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --share=ipc
+  # A Matrix client: homeservers, media and calls.
+  - --share=network
+  # Calls, voice messages and notification sounds.
+  - --socket=pulseaudio
+  # Video and call rendering.
+  - --device=dri
+modules:
+  - name: mandelbrot
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 mandelbrot-wrapper /app/bin/mandelbrot
+      - install -Dm644 org.tunaos.mandelbrot.desktop /app/share/applications/org.tunaos.mandelbrot.desktop
+      - install -Dm644 org.tunaos.mandelbrot.service /app/share/dbus-1/services/org.tunaos.mandelbrot.service
+      - install -Dm644 org.tunaos.mandelbrot.metainfo.xml /app/share/metainfo/org.tunaos.mandelbrot.metainfo.xml
+      - install -Dm644 org.tunaos.mandelbrot.svg /app/share/icons/hicolor/scalable/apps/org.tunaos.mandelbrot.svg
+      # The build loads its GResources and translations from these
+      # compiled-in /app paths; relative links point them into the tree.
+      - ln -s ../extra/mandelbrot/share/fractal /app/share/fractal
+      - ln -s ../extra/mandelbrot/share/locale /app/share/locale
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: mandelbrot.tar.gz
+        only-arches:
+          - x86_64
+        url: PENDING-RELEASE-x86_64
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      - type: extra-data
+        filename: mandelbrot.tar.gz
+        only-arches:
+          - aarch64
+        url: PENDING-RELEASE-aarch64/mandelbrot-aarch64.tar.gz
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        size: 1
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: mandelbrot-wrapper
+      - type: file
+        path: org.tunaos.mandelbrot.desktop
+      - type: file
+        path: org.tunaos.mandelbrot.service
+      - type: file
+        path: org.tunaos.mandelbrot.metainfo.xml
+      - type: file
+        path: org.tunaos.mandelbrot.svg

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Mandelbrot
+Comment=Mandelbrot is a decentralized, secure messaging client for collaborative group communication.
+GenericName=Mandelbrot group messaging
+Exec=mandelbrot %U
+Icon=org.tunaos.mandelbrot
+Type=Application
+StartupNotify=true
+X-GNOME-UsesNotifications=true
+Categories=GNOME;GTK;Network;InstantMessaging;
+Keywords=Matrix;matrix.org;chat;irc;communications;talk;riot;element;
+X-Purism-FormFactor=Workstation;Mobile;
+DBusActivatable=true
+MimeType=x-scheme-handler/matrix;

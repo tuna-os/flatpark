@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs Mandelbrot's own build from the tree apply_extra unpacked. The build
+# was linked and configured for /app; here it lives in /app/extra/mandelbrot,
+# so its libraries (libshumate, protobuf-c), GSettings schemas and typelibs
+# are put on the search paths. Its compiled-in /app/share/fractal and
+# /app/share/locale are symlinks into the tree (manifest).
+x=/app/extra/mandelbrot
+export LD_LIBRARY_PATH="$x/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GSETTINGS_SCHEMA_DIR="$x/share/glib-2.0/schemas"
+export GI_TYPELIB_PATH="$x/lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+export XDG_DATA_DIRS="$x/share:${XDG_DATA_DIRS:-/app/share:/usr/share}"
+exec "$x/bin/fractal" "$@"

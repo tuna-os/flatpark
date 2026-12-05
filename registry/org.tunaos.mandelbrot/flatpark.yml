@@ -1,0 +1,37 @@
+id: org.tunaos.mandelbrot
+name: Mandelbrot
+summary: Chat on Matrix
+website: https://github.com/tuna-os/gtk-office-suite/tree/main/mandelbrot
+source_url: https://github.com/tuna-os/gtk-office-suite
+build:
+  manifest: org.tunaos.mandelbrot.yml
+  branch: stable
+  mode: extra-data
+  arches: [x86_64, aarch64]
+catalog:
+  category: Network
+  upstream_approved: true
+  tags:
+    - Matrix
+    - Chat
+    - Messaging
+    - GNOME
+update:
+  command: ./resolve-update.sh
+# The update sweep fetches this file from source_url's default branch and opens
+# an issue when its finish-args or modules differ. It does not edit this package.
+upstream:
+  manifest: mandelbrot/org.tunaos.mandelbrot.json
+  accept_missing_modules:
+    # Upstream builds its dependencies and the app from source; this package
+    # installs the release tarball of that build.
+    - grass
+    - libshumate
+    - protobuf-c
+    - fractal
+  accept_extra_modules:
+    # The app module: wrapper plus the extra-data release tarball.
+    - mandelbrot
+policy:
+  proprietary: false
+  dangerous_permissions: []

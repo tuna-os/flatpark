@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2019 Daniel Garcia Moreno <danigm@gnome.org> -->
+<!-- Copyright 2022 Julian Sparber <julian@sparber.net> -->
+<component type="desktop-application">
+  <id>org.tunaos.mandelbrot</id>
+  <launchable type="desktop-id">org.tunaos.mandelbrot.desktop</launchable>
+  <name>Mandelbrot</name>
+  <summary>Chat on Matrix</summary>
+  <description>
+    <p>
+      Mandelbrot is a Matrix messaging app for GNOME written in Rust, based on Fractal. Its interface is
+      optimized for collaboration in large groups, such as free software projects, and will fit all
+      screens, big or small.
+    </p>
+    <p>Highlights:</p>
+    <ul>
+      <li>Native, end-to-end encrypted voice and video calls (MatrixRTC, experimental)</li>
+      <li>Find rooms to discuss your favorite topics, or talk privately to people, securely thanks to end-to-end encryption</li>
+      <li>Send rich formatted messages, files, voice messages, polls, or your current location</li>
+      <li>Reply to specific messages or in threads, react with emoji, mention users or rooms, edit or remove messages</li>
+      <li>View images, and play audio and video directly in the conversation</li>
+      <li>See who has read messages, and who is typing</li>
+      <li>Log into multiple accounts at once, with Single-Sign On and QR code login</li>
+      <li>Fast startup with simplified sliding sync on supported homeservers</li>
+    </ul>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#bdfbff</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <developer id="org.tunaos">
+    <name>TunaOS (based on Fractal by The Fractal Team)</name>
+  </developer>
+  <update_contact>jreilly1821@gmail.com</update_contact>
+  <translation type="gettext">fractal</translation>
+
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://gitlab.gnome.org/World/fractal/raw/fractal-14/screenshots/main.png</image>
+      <caption>Fractal’s main window</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://gitlab.gnome.org/World/fractal/raw/fractal-14/screenshots/media-history.png</image>
+      <caption>View the media history of a Matrix room</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://gitlab.gnome.org/World/fractal/raw/fractal-14/screenshots/adaptive.png</image>
+      <caption>Fractal’s interface adapts to small screens</caption>
+    </screenshot>
+  </screenshots>
+
+  <url type="homepage">https://github.com/tuna-os/gtk-office-suite/tree/main/mandelbrot</url>
+  <url type="vcs-browser">https://github.com/tuna-os/gtk-office-suite/tree/main/mandelbrot</url>
+  <url type="bugtracker">https://github.com/tuna-os/gtk-office-suite/issues</url>
+  <url type="donation">https://www.gnome.org/donate/</url>
+  <url type="translate">https://l10n.gnome.org/module/fractal/</url>
+  <url type="contact">https://matrix.to/#/#fractal:gnome.org</url>
+  <url type="contribute">https://github.com/tuna-os/gtk-office-suite/blob/main/mandelbrot/CONTRIBUTING.md</url>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-audio">intense</content_attribute>
+  </content_rating>
+
+  <releases>
+    <release version="14.2.0" type="stable" date="2026-11-14">
+      <description>
+        <p>
+          The first release of Mandelbrot from the TunaOS office suite's repository, where it is now
+          developed beside Letters, Tables, Decks and Lifafa.
+        </p>
+        <ul>
+          <li>Share your screen in a call: pick a window and it is published beside your camera.</li>
+          <li>Your camera is captured and published in calls.</li>
+          <li>Find rooms by name from the GNOME Shell overview search.</li>
+          <li>The other suite apps can open a room, start a call or share a file to a room through Mandelbrot; a shared file waits in the composer for you to confirm before anything is sent.</li>
+          <li>Images and videos show a preview by default.</li>
+          <li>Icon-only status buttons have accessible names for screen readers.</li>
+          <li>About names Fractal and its licence, and bugs and security reports go to the suite's tracker instead of Fractal's.</li>
+          <li>Built against GNOME 51, with updated Matrix Rust SDK and security fixes in its dependencies.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>
